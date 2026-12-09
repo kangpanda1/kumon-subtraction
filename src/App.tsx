@@ -44,10 +44,10 @@ export default function App() {
 
   const startWorksheet = (repeatSkillId?: string, repeatMode?: Worksheet['mode']) => {
     if (!activeChild) return;
+    let ws: Worksheet | null = null;
     update((d) => {
       const c = d.children.find((x) => x.id === activeChild.id);
       if (!c) return;
-      let ws: Worksheet | null = null;
       if (repeatSkillId && repeatMode) {
         const skill = skillById(repeatSkillId);
         if (skill) ws = makeWorksheet(skill, repeatMode, c.settings.worksheetLength, nextSeq(c, skill.stage));
@@ -60,9 +60,11 @@ export default function App() {
           ws = makeWorksheet(rec.skill, rec.mode, c.settings.worksheetLength, nextSeq(c, rec.skill.stage));
         }
       }
-      if (ws) setWorksheet(ws);
     });
-    if (worksheet) setView('worksheet');
+    if (ws) {
+      setWorksheet(ws);
+      setView('worksheet');
+    }
   };
 
   const submitWorksheet = (answers: Record<string, string>, durationMs: number) => {
