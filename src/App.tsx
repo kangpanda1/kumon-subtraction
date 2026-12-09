@@ -67,7 +67,7 @@ export default function App() {
 
   const submitWorksheet = (answers: Record<string, string>, durationMs: number) => {
     if (!worksheet || !activeChild) return;
-    let built: { ws: Worksheet; attempt: Attempt } | null = null;
+    let built: { worksheet: Worksheet; attempt: Attempt } | null = null;
     update((d) => {
       const c = d.children.find((x) => x.id === activeChild.id);
       if (!c) return;
@@ -107,7 +107,7 @@ export default function App() {
         reviewedFacts: worksheet.reviewedFacts
       };
       recordAttempt(c, attempt);
-      built = { ws: worksheet, attempt };
+      built = { worksheet, attempt };
     });
     if (built) {
       setResult(built);
