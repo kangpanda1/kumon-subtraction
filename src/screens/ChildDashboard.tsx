@@ -20,13 +20,13 @@ export default function ChildDashboard({
   onStart,
   onSwitchChild,
   onOpenParent,
-  onOpenPathGame
+  onOpenGames
 }: {
   child: Child;
   onStart: () => void;
   onSwitchChild: () => void;
   onOpenParent: () => void;
-  onOpenPathGame: () => void;
+  onOpenGames: () => void;
 }) {
   const rec: Recommendation = nextRecommended(child);
   const st = currentStage(child);
@@ -69,9 +69,9 @@ export default function ChildDashboard({
 
         <button
           className="mt-4 w-full rounded-xl bg-amber-400 py-3 text-lg font-bold text-amber-950 shadow-sm transition hover:bg-amber-300 active:scale-[0.98]"
-          onClick={onOpenPathGame}
+          onClick={onOpenGames}
         >
-          🏁 Game Menghitung
+          🎮 Game Seru
         </button>
       </div>
 

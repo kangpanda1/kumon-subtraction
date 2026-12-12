@@ -10,14 +10,19 @@ import WorksheetScreen from './screens/WorksheetScreen';
 import ResultScreen from './screens/ResultScreen';
 import ParentDashboard from './screens/ParentDashboard';
 import PathGameScreen from './screens/PathGameScreen';
+import MatchGameScreen from './screens/MatchGameScreen';
+import QuizGameScreen from './screens/QuizGameScreen';
+import GameMenuScreen, { GameId } from './screens/GameMenuScreen';
 
-type View = 'pick' | 'child' | 'worksheet' | 'result' | 'parent' | 'pathgame';
+type View = 'pick' | 'child' | 'worksheet' | 'result' | 'parent' | 'games' | 'game';
+  // game dipilih disimpan di state terpisah
 
 export default function App() {
   const [data, setData] = useState<AppData>(() => loadData());
   const [view, setView] = useState<View>(() => (loadData().children.length === 0 ? 'pick' : 'child'));
   const [worksheet, setWorksheet] = useState<Worksheet | null>(null);
   const [result, setResult] = useState<{ worksheet: Worksheet; attempt: Attempt } | null>(null);
+  const [game, setGame] = useState<GameId>('path');
 
   useEffect(() => {
     saveData(data);
@@ -139,7 +144,7 @@ export default function App() {
           onStart={() => startWorksheet()}
           onSwitchChild={() => setView('pick')}
           onOpenParent={() => setView('parent')}
-          onOpenPathGame={() => setView('pathgame')}
+          onOpenGames={() => setView('games')}
         />
       )}
 
@@ -161,7 +166,19 @@ export default function App() {
         />
       )}
 
-      {view === 'pathgame' && <PathGameScreen onBack={() => setView('child')} />}
+      {view === 'games' && (
+        <GameMenuScreen
+          onBack={() => setView('child')}
+          onPick={(g) => {
+            setGame(g);
+            setView('game');
+          }}
+        />
+      )}
+
+      {view === 'game' && game === 'path' && <PathGameScreen onBack={() => setView('games')} />}
+      {view === 'game' && game === 'match' && <MatchGameScreen onBack={() => setView('games')} />}
+      {view === 'game' && game === 'quiz' && <QuizGameScreen onBack={() => setView('games')} />}
 
       {view === 'parent' && <ParentDashboard data={data} onUpdate={update} onBack={() => setView('child')} />}
     </div>
