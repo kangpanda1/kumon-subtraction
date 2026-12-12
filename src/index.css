@@ -22,3 +22,34 @@ body {
 .btn-soft {
   @apply inline-flex items-center justify-center gap-2 rounded-xl border border-stone-300 bg-white px-4 py-2 text-sm font-medium text-stone-700 transition hover:bg-stone-100 active:scale-[0.98];
 }
+
+@keyframes pg-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  75% { transform: translateX(8px); }
+}
+
+.shake {
+  animation: pg-shake 0.35s ease-in-out;
+}
+
+@keyframes pg-pop {
+  0% { transform: scale(0.5); }
+  70% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+.pop {
+  animation: pg-pop 0.3s ease-out;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+
+@keyframes pg-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.pg-pulse {
+  animation: pg-pulse 1.2s ease-in-out infinite;
+}

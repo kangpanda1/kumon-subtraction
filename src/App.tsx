@@ -9,8 +9,9 @@ import ChildDashboard from './screens/ChildDashboard';
 import WorksheetScreen from './screens/WorksheetScreen';
 import ResultScreen from './screens/ResultScreen';
 import ParentDashboard from './screens/ParentDashboard';
+import PathGameScreen from './screens/PathGameScreen';
 
-type View = 'pick' | 'child' | 'worksheet' | 'result' | 'parent';
+type View = 'pick' | 'child' | 'worksheet' | 'result' | 'parent' | 'pathgame';
 
 export default function App() {
   const [data, setData] = useState<AppData>(() => loadData());
@@ -138,6 +139,7 @@ export default function App() {
           onStart={() => startWorksheet()}
           onSwitchChild={() => setView('pick')}
           onOpenParent={() => setView('parent')}
+          onOpenPathGame={() => setView('pathgame')}
         />
       )}
 
@@ -158,6 +160,8 @@ export default function App() {
           onRepeat={() => startWorksheet(result.worksheet.skillId, result.worksheet.mode)}
         />
       )}
+
+      {view === 'pathgame' && <PathGameScreen onBack={() => setView('child')} />}
 
       {view === 'parent' && <ParentDashboard data={data} onUpdate={update} onBack={() => setView('child')} />}
     </div>
