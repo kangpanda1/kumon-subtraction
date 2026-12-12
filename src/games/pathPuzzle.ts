@@ -79,20 +79,37 @@ export function makePathPuzzle(level: 1 | 2 | 3): PathPuzzle {
     outer: for (const s of signs) {
       for (const mag of shuffle(Array.from({ length: cfg.maxStep - 1 }, (_, k) => k + 2))) {
         const cand = s * mag;
-        if (v + cand >= 0 && v + cand <= cfg.maxVal) {
+        if (v + cand >= 1 && v + cand <= cfg.maxVal) {
           chosen = cand;
           break outer;
         }
       }
     }
     if (chosen === 0) {
-      chosen = v >= 2 ? -2 : 2;
+      chosen = v >= 3 ? -2 : 2;
     }
     const sign = chosen > 0 ? 1 : -1;
     sameSignRun = sign === lastSign ? sameSignRun + 1 : 1;
     lastSign = sign;
     v += chosen;
     fillVals.push(v);
+  }
+  // satu hop lagi untuk mencapai Finish, jadi nilai finish beda dengan isi terakhir
+  {
+    let signs = shuffle([1, -1]);
+    if (v >= cfg.maxVal - 2) signs = [-1];
+    let chosen = 0;
+    outer: for (const s of signs) {
+      for (const mag of shuffle(Array.from({ length: cfg.maxStep - 1 }, (_, k) => k + 2))) {
+        const cand = s * mag;
+        if (v + cand >= 1 && v + cand <= cfg.maxVal) {
+          chosen = cand;
+          break outer;
+        }
+      }
+    }
+    if (chosen === 0) chosen = v >= 3 ? -2 : 2;
+    v += chosen;
   }
   const finishValue = v;
 

@@ -304,7 +304,7 @@ export default function PathGameScreen({ onBack }: { onBack: () => void }) {
         ) : activeNode && inEdge && prevValue !== null ? (
           <div>
             <div className="text-center text-sm text-stone-500">
-              {prevValue} {label(inEdge.delta)} = ?
+              {prevValue} {inEdge.delta >= 0 ? '+' : '\u2212'} {Math.abs(inEdge.delta)} = ?
             </div>
             <div key={`in${shake}`} className={`mt-1 text-center text-5xl font-extrabold text-sky-700 ${shake ? 'shake' : ''}`}>
               {input === '' ? '?' : input}
@@ -350,7 +350,7 @@ export default function PathGameScreen({ onBack }: { onBack: () => void }) {
       </div>
 
       <div className="mt-3 text-center text-xs text-stone-400">
-        Total puzzle selesai: {stats.solved} · angka selalu acak, jadi plyernya gak habis-habis 🎮
+        Total puzzle selesai: {stats.solved} · angka selalu acak, jadi gamenya gak habis-habis 🎮
       </div>
     </div>
   );
