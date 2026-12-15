@@ -54,8 +54,10 @@ export default function ChildDashboard({
         </button>
       </div>
 
-      <div className="mt-6 rounded-3xl border border-stone-200 bg-white p-6 text-center shadow-sm">
-        <div className="text-5xl">{child.emoji}</div>
+      <div className="mt-6 relative overflow-hidden rounded-3xl border-2 border-[#2f3e66] bg-gradient-to-b from-sky-50 to-white p-6 text-center shadow-sm">
+        <img src="/img/rocket.png" alt="" className="absolute right-2 top-2 h-12 -rotate-12 opacity-90" />
+        <img src="/img/robot.png" alt="Robot mascot" className="mx-auto h-24 mascot-float" />
+        <div className="mt-1 text-4xl">{child.emoji}</div>
         <div className="mt-2 text-2xl font-bold">Halo, {child.name}!</div>
         <div className="mt-1 text-sm text-stone-500">
           Stage {st} · {stageDef.name}
@@ -76,15 +78,15 @@ export default function ChildDashboard({
       </div>
 
       <div className="mt-4 grid grid-cols-3 gap-3 text-center">
-        <div className="rounded-2xl border border-stone-200 bg-white p-3">
-          <div className="text-2xl font-bold text-sky-600">{totalDone}</div>
+        <div className="rounded-2xl border-2 border-[#2f3e66] bg-white p-3">
+          <div className="text-2xl font-bold text-orange-500">{totalDone}</div>
           <div className="text-[11px] text-stone-500">lembar selesai</div>
         </div>
-        <div className="rounded-2xl border border-stone-200 bg-white p-3">
+        <div className="rounded-2xl border-2 border-[#2f3e66] bg-white p-3">
           <div className="text-2xl font-bold text-amber-500">{streak}</div>
           <div className="text-[11px] text-stone-500">hari beruntun</div>
         </div>
-        <div className="rounded-2xl border border-stone-200 bg-white p-3">
+        <div className="rounded-2xl border-2 border-[#2f3e66] bg-white p-3">
           <div className="text-2xl font-bold text-emerald-600">
             {today}/{target}
           </div>
@@ -92,7 +94,7 @@ export default function ChildDashboard({
         </div>
       </div>
 
-      <div className="mt-4 rounded-2xl border border-stone-200 bg-white p-4">
+      <div className="mt-4 rounded-2xl border-2 border-[#2f3e66] bg-white p-4">
         <div className="text-sm font-semibold">Progres stage {st}</div>
         <div className="mt-2 h-3 w-full overflow-hidden rounded-full bg-stone-100">
           <div

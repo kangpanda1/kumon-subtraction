@@ -22,7 +22,7 @@ function loadStats(): GameStats {
   return { solved: 0, streak: 0, best: 0 };
 }
 
-const DECOR = ['✂️', '🔺', '➗', '❌', '🟄', '📐', '✏️', '🧩', '⭐', '🎨'];
+const DECOR = ['🚀', '🤖', '🦖', '⚽', '⭐', '🏁', '🛸', '🔥', '🎮', '🏆'];
 
 function label(d: number): string {
   return d >= 0 ? `+${d}` : `-${Math.abs(d)}`;
@@ -289,7 +289,7 @@ export default function PathGameScreen({ onBack }: { onBack: () => void }) {
         </div>
       </div>
 
-      <div className="mt-4 rounded-3xl border border-stone-200 bg-white p-4 shadow-sm">
+      <div className="mt-4 rounded-3xl border-2 border-[#2f3e66] bg-white p-4 shadow-sm">
         {done ? (
           <div className="text-center">
             <div className="text-4xl">🎉</div>

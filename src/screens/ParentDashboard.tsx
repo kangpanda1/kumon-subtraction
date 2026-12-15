@@ -28,7 +28,7 @@ export default function ParentDashboard({
         <button className="btn-soft" onClick={onBack}>
           ← Kembali
         </button>
-        <div className="mt-6 rounded-2xl border border-stone-200 bg-white p-5">
+        <div className="mt-6 rounded-2xl border-2 border-[#2f3e66] bg-white p-5">
           <div className="font-semibold">Tambah profil anak dulu</div>
           <div className="mt-2 flex gap-2">
             <input
@@ -114,7 +114,7 @@ export default function ParentDashboard({
         ))}
       </div>
 
-      <div className="mt-6 rounded-2xl border border-stone-200 bg-white p-5">
+      <div className="mt-6 rounded-2xl border-2 border-[#2f3e66] bg-white p-5">
         <div className="flex flex-wrap items-end gap-2">
           <div className="text-lg font-bold">
             {child.emoji} {child.name}
@@ -146,7 +146,7 @@ export default function ParentDashboard({
         ) : (
           <div className="space-y-2">
             {child.attempts.slice(0, 20).map((a) => (
-              <div key={a.id} className="flex items-center justify-between rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-sm">
+              <div key={a.id} className="flex items-center justify-between rounded-xl border-2 border-[#2f3e66] bg-stone-50 px-3 py-2 text-sm">
                 <div>
                   <span className="font-semibold">{a.worksheetId}</span>{' '}
                   <span className="text-stone-500">
@@ -196,7 +196,7 @@ export default function ParentDashboard({
         ) : (
           <div className="space-y-2 text-sm">
             {weakSkills.slice(0, 5).map(({ sk, attempts, lastAcc, mastered }) => (
-              <div key={sk.id} className="flex items-center justify-between rounded-xl border border-stone-200 bg-stone-50 px-3 py-2">
+              <div key={sk.id} className="flex items-center justify-between rounded-xl border-2 border-[#2f3e66] bg-stone-50 px-3 py-2">
                 <span>
                   <span className="font-semibold">{sk.id}</span> {sk.name}
                 </span>
@@ -356,7 +356,7 @@ export default function ParentDashboard({
           {stageSkills(currentStage(child) as StageId).map((sk) => {
             const p = child.skillProgress[sk.id];
             return (
-              <div key={sk.id} className="flex items-center justify-between rounded-xl border border-stone-200 bg-stone-50 px-3 py-2">
+              <div key={sk.id} className="flex items-center justify-between rounded-xl border-2 border-[#2f3e66] bg-stone-50 px-3 py-2">
                 <span>
                   <span className="font-semibold">{sk.id}</span> {sk.name}
                 </span>
@@ -383,7 +383,7 @@ function Stat({ label, value }: { label: string; value: string }) {
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="mt-5 rounded-2xl border border-stone-200 bg-white p-5">
+    <div className="mt-5 rounded-2xl border-2 border-[#2f3e66] bg-white p-5">
       <div className="mb-3 text-sm font-bold uppercase tracking-wide text-stone-500">{title}</div>
       {children}
     </div>

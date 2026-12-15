@@ -24,9 +24,10 @@ export default function ResultScreen({
 
   return (
     <div className="mx-auto max-w-xl px-4 py-6">
-      <div className="rounded-3xl border border-stone-200 bg-white p-6 text-center shadow-sm">
+      <div className="rounded-3xl border-2 border-[#2f3e66] bg-white p-6 text-center shadow-sm">
+        <img src="/img/dino.png" alt="Dino" className="mx-auto h-20 boing" />
         <div className="text-sm font-semibold text-stone-500">Lembar {worksheet.id} · {worksheet.title}</div>
-        <div className="mt-3 text-6xl font-black text-sky-600">
+        <div className="mt-3 text-6xl font-black text-orange-500">
           {attempt.correct}
           <span className="text-2xl text-stone-400">/{attempt.total}</span>
         </div>
@@ -38,7 +39,7 @@ export default function ResultScreen({
       </div>
 
       {attempt.wrong.length > 0 && (
-        <div className="mt-4 rounded-3xl border border-stone-200 bg-white p-5">
+        <div className="mt-4 rounded-3xl border-2 border-[#2f3e66] bg-white p-5">
           <div className="text-sm font-bold text-stone-700">Ayo pelajari yang salah ({attempt.wrong.length})</div>
           <div className="mt-3 space-y-4">
             {attempt.wrong.map((w) => (

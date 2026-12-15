@@ -188,7 +188,7 @@ export default function QuizGameScreen({ onBack }: { onBack: () => void }) {
         ))}
       </div>
 
-      <div className="mt-4 rounded-3xl border border-stone-200 bg-white p-6 shadow-sm">
+      <div className="mt-4 rounded-3xl border-2 border-[#2f3e66] bg-white p-6 shadow-sm">
         {done ? (
           <div className="text-center">
             <div className="text-5xl">{'⭐'.repeat(stars)}</div>

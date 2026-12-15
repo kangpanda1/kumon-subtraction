@@ -217,7 +217,7 @@ export default function MatchGameScreen({ onBack }: { onBack: () => void }) {
       </div>
 
       {done && (
-        <div className="mt-4 rounded-3xl border border-stone-200 bg-white p-4 text-center shadow-sm">
+        <div className="mt-4 rounded-3xl border-2 border-[#2f3e66] bg-white p-4 text-center shadow-sm">
           <div className="text-4xl">🎉</div>
           <div className="mt-1 text-xl font-extrabold text-emerald-600">Yeay. KAMU HEBAT!!!</div>
           <div className="mt-1 text-sm text-stone-500">

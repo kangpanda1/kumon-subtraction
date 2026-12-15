@@ -3,8 +3,9 @@
 @tailwind utilities;
 
 body {
-  @apply bg-stone-50 text-stone-800 antialiased;
-  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  @apply antialiased text-[#1f2a44];
+  background: linear-gradient(180deg, #b7dfff 0%, #e3f3ff 40%, #fdf3d8 100%) fixed;
+  font-family: 'Baloo 2', ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif;
 }
 
 .worksheet-line {
@@ -12,16 +13,39 @@ body {
 }
 
 .answer-box {
-  @apply inline-block min-w-[3.5rem] border-b-4 border-sky-400 text-center text-4xl font-bold text-sky-700 outline-none;
+  @apply inline-block min-w-[3.5rem] border-b-4 border-orange-500 text-center text-4xl font-bold text-orange-600 outline-none;
 }
 
 .btn-primary {
-  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-sky-600 px-6 py-3 text-lg font-semibold text-white shadow-sm transition hover:bg-sky-700 active:scale-[0.98] disabled:opacity-40;
+  @apply inline-flex items-center justify-center gap-2 rounded-2xl px-6 py-3 text-lg font-bold text-white transition active:scale-[0.98] disabled:opacity-40;
+  background: linear-gradient(180deg, #ffb020, #f97316);
+  border: 3px solid #7c3d00;
+  box-shadow: 0 5px 0 #7c3d00;
 }
+.btn-primary:hover { filter: brightness(1.06); }
+.btn-primary:active { box-shadow: 0 2px 0 #7c3d00; transform: translateY(3px); }
 
 .btn-soft {
-  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-stone-300 bg-white px-4 py-2 text-sm font-medium text-stone-700 transition hover:bg-stone-100 active:scale-[0.98];
+  @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-white px-4 py-2 text-sm font-bold text-[#1f2a44] transition active:scale-[0.98];
+  border: 2px solid #2f3e66;
+  box-shadow: 0 3px 0 rgba(47, 62, 102, 0.35);
 }
+.btn-soft:hover { filter: brightness(1.03); }
+.btn-soft:active { box-shadow: 0 1px 0 rgba(47, 62, 102, 0.35); transform: translateY(2px); }
+
+@keyframes mascot-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+.mascot-float { animation: mascot-float 3s ease-in-out infinite; }
+
+@keyframes boing {
+  0% { transform: scale(0); }
+  60% { transform: scale(1.15); }
+  80% { transform: scale(0.95); }
+  100% { transform: scale(1); }
+}
+.boing { animation: boing 0.6s ease-out; }
 
 @keyframes pg-shake {
   0%, 100% { transform: translateX(0); }

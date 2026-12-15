@@ -31,7 +31,11 @@ export default function GameMenuScreen({ onBack, onPick }: { onBack: () => void;
         ← Kembali
       </button>
 
-      <div className="mt-5 text-center text-2xl font-extrabold">🎮 Game Seru</div>
+      <div className="mt-5 flex items-center justify-center gap-2">
+        <img src="/img/robot.png" alt="" className="h-14 mascot-float" />
+        <div className="text-2xl font-extrabold">Game Seru</div>
+        <img src="/img/rocket.png" alt="" className="h-12 rotate-12" />
+      </div>
       <p className="mt-1 text-center text-xs text-stone-500">
         Latihan sambil main. Semangat yaa.. KAMU PASTI BISA!!!
       </p>

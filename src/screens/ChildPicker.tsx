@@ -26,7 +26,7 @@ export default function ChildPicker({
             <button
               key={c.id}
               onClick={() => onPick(c.id)}
-              className="flex w-full items-center gap-4 rounded-2xl border border-stone-200 bg-white p-4 text-left transition hover:border-sky-300 hover:bg-sky-50"
+              className="flex w-full items-center gap-4 rounded-2xl border-2 border-[#2f3e66] bg-white p-4 text-left transition hover:border-sky-300 hover:bg-sky-50"
             >
               <span className="text-4xl">{c.emoji}</span>
               <div>
@@ -38,7 +38,7 @@ export default function ChildPicker({
         </div>
       )}
 
-      <div className="mt-8 rounded-2xl border border-stone-200 bg-white p-5">
+      <div className="mt-8 rounded-2xl border-2 border-[#2f3e66] bg-white p-5">
         <div className="text-sm font-semibold text-stone-600">Tambah anak baru</div>
         <input
           value={name}
