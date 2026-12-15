@@ -55,8 +55,8 @@ export default function ChildDashboard({
       </div>
 
       <div className="mt-6 relative overflow-hidden rounded-3xl border-2 border-[#2f3e66] bg-gradient-to-b from-sky-50 to-white p-6 text-center shadow-sm">
-        <img src="/img/rocket.png" alt="" className="absolute right-2 top-2 h-12 -rotate-12 opacity-90" />
-        <img src="/img/robot.png" alt="Robot mascot" className="mx-auto h-24 mascot-float" />
+        <img src="img/rocket.png" alt="" className="absolute right-2 top-2 h-12 -rotate-12 opacity-90" />
+        <img src="img/robot.png" alt="Robot mascot" className="mx-auto h-24 mascot-float" />
         <div className="mt-1 text-4xl">{child.emoji}</div>
         <div className="mt-2 text-2xl font-bold">Halo, {child.name}!</div>
         <div className="mt-1 text-sm text-stone-500">
